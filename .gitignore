@@ -1,0 +1,31 @@
+# ===== 一時スクリプト（セッション中に生成されるもの）=====
+*.ps1
+*.py
+# ただし skills 配下のスクリプトは除外しない
+!.claude/skills/**/*.py
+
+# ===== Claude ローカル設定（PC 固有、共有不要）=====
+.claude/settings.local.json
+
+# ===== 会話ログ =====
+chat_conversation.txt
+chat_conversation.md
+
+# ===== 生成されたビジネスレポート（業務データを含む）=====
+*.md
+# ただし CLAUDE.md は除外しない（下で個別に許可）
+!CLAUDE.md
+!.claude/skills/**/*.md
+
+# ===== データファイル =====
+*.xlsx
+*.xls
+*.csv
+
+# ===== OS・エディタ固有 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== ログ =====
+*.log
