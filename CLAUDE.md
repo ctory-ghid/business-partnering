@@ -56,6 +56,34 @@ RevOps/Claude/
 | `KPI` | KPIに関する集計・結果・進捗ファイル | |
 | `Report` | 経営報告などのレポート | |
 
-## メモ
+## Notion 連携
 
-- Notion との接続: `claude mcp add --transport http notion https://mcp.notion.com/mcp` で MCP サーバーを追加可能
+### ページ構成
+
+| ページ名 | URL / ID | 用途 |
+|----------|----------|------|
+| Claude Report | `3162e16a5ed780029f42ea4d9dbae9cf` | レポート格納先（`report-to-notion` スキルが使用） |
+| Skills | `31d2e16a5ed780359a4fd944193552f2` | スキル一覧・仕様書の格納先 |
+
+### スキル同期ルール（重要）
+
+スキルを**新規作成**または**更新**したときは、必ず Notion の「Skills」ページも同期すること。
+
+#### 新規スキルを作成したとき
+`notion-create-pages` で `parent.page_id = 31d2e16a5ed780359a4fd944193552f2` 配下に新規ページを作成する。
+
+#### 既存スキルを更新したとき
+以下の手順で対応する：
+1. `notion-search` で `query = スキル名`（例: `read-mrr-excel`）を検索し、Skills ページ配下の既存ページを特定する
+2. `notion-update-page` で該当ページの内容を更新する
+
+#### Notion ページの内容
+- **タイトル:** スキル名（SKILL.md の `name` フロントマター）
+- **本文:** SKILL.md のフロントマターと H1 見出しを除いた本文（概要・起動方法・手順・注意事項）
+- PowerShell スクリプト等の長いコードは要点のみ記載し、詳細は GitHub を参照と注記する
+
+### MCP 接続方法
+
+```bash
+claude mcp add --transport http notion https://mcp.notion.com/mcp
+```
